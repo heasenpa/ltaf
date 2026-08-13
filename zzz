@@ -179,7 +179,7 @@ local serverTime = os.time() - serverStartTime
     jobId = game.JobId,
     placeId = game.PlaceId,
 
-    serverPlayers = #Players:GetPlayers()
+    serverPlayers = #Players:GetPlayers(),
 serverTime = serverTime
 }
 
