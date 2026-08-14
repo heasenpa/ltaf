@@ -20,11 +20,16 @@ local MAX_RESULTS = 80
 --========================================================
 
 pcall(function()
-    local old = CoreGui:FindFirstChild("ScreenButtonInspector")
+
+    local old =
+        CoreGui:FindFirstChild(
+            "ScreenButtonInspector"
+        )
 
     if old then
         old:Destroy()
     end
+
 end)
 
 --========================================================
@@ -33,10 +38,13 @@ end)
 
 local Gui = Instance.new("ScreenGui")
 
-Gui.Name = "ScreenButtonInspector"
+Gui.Name =
+    "ScreenButtonInspector"
+
 Gui.ResetOnSpawn = false
 Gui.IgnoreGuiInset = true
 Gui.DisplayOrder = 999999
+
 Gui.Parent = CoreGui
 
 --========================================================
@@ -47,12 +55,24 @@ local Main = Instance.new("Frame")
 
 Main.Name = "Main"
 
-Main.Size = UDim2.fromOffset(330, 105)
+Main.Size =
+    UDim2.fromOffset(
+        330,
+        105
+    )
 
-Main.Position = UDim2.fromOffset(15, 35)
+Main.Position =
+    UDim2.fromOffset(
+        15,
+        35
+    )
 
 Main.BackgroundColor3 =
-    Color3.fromRGB(20, 20, 20)
+    Color3.fromRGB(
+        20,
+        20,
+        20
+    )
 
 Main.BackgroundTransparency = 0.05
 
@@ -62,30 +82,51 @@ Main.ZIndex = 5000
 
 Main.Parent = Gui
 
-local MainCorner = Instance.new("UICorner")
-MainCorner.CornerRadius = UDim.new(0, 8)
+local MainCorner =
+    Instance.new("UICorner")
+
+MainCorner.CornerRadius =
+    UDim.new(0, 8)
+
 MainCorner.Parent = Main
 
 --========================================================
 -- TITLE
 --========================================================
 
-local Title = Instance.new("TextLabel")
+local Title =
+    Instance.new("TextLabel")
 
-Title.Size = UDim2.new(1, -50, 0, 35)
+Title.Size =
+    UDim2.new(
+        1,
+        -50,
+        0,
+        35
+    )
 
-Title.Position = UDim2.fromOffset(10, 0)
+Title.Position =
+    UDim2.fromOffset(
+        10,
+        0
+    )
 
 Title.BackgroundTransparency = 1
 
-Title.Text = "SCREEN BUTTON INSPECTOR"
+Title.Text =
+    "SCREEN BUTTON INSPECTOR"
 
 Title.TextColor3 =
-    Color3.fromRGB(255, 255, 255)
+    Color3.fromRGB(
+        255,
+        255,
+        255
+    )
 
 Title.TextSize = 14
 
-Title.Font = Enum.Font.GothamBold
+Title.Font =
+    Enum.Font.GothamBold
 
 Title.TextXAlignment =
     Enum.TextXAlignment.Left
@@ -98,23 +139,38 @@ Title.Parent = Main
 -- CLOSE
 --========================================================
 
-local Close = Instance.new("TextButton")
+local Close =
+    Instance.new("TextButton")
 
-Close.Size = UDim2.fromOffset(35, 35)
+Close.Size =
+    UDim2.fromOffset(
+        35,
+        35
+    )
 
 Close.Position =
-    UDim2.new(1, -40, 0, 0)
+    UDim2.new(
+        1,
+        -40,
+        0,
+        0
+    )
 
 Close.BackgroundTransparency = 1
 
 Close.Text = "X"
 
 Close.TextColor3 =
-    Color3.fromRGB(255, 70, 70)
+    Color3.fromRGB(
+        255,
+        70,
+        70
+    )
 
 Close.TextSize = 18
 
-Close.Font = Enum.Font.GothamBold
+Close.Font =
+    Enum.Font.GothamBold
 
 Close.ZIndex = 5002
 
@@ -124,73 +180,119 @@ Close.Parent = Main
 -- SCAN
 --========================================================
 
-local Scan = Instance.new("TextButton")
+local Scan =
+    Instance.new("TextButton")
 
-Scan.Size = UDim2.fromOffset(145, 40)
+Scan.Size =
+    UDim2.fromOffset(
+        145,
+        40
+    )
 
-Scan.Position = UDim2.fromOffset(10, 50)
+Scan.Position =
+    UDim2.fromOffset(
+        10,
+        50
+    )
 
 Scan.BackgroundColor3 =
-    Color3.fromRGB(35, 120, 200)
+    Color3.fromRGB(
+        35,
+        120,
+        200
+    )
 
 Scan.BorderSizePixel = 0
 
 Scan.Text = "SCAN"
 
 Scan.TextColor3 =
-    Color3.fromRGB(255, 255, 255)
+    Color3.fromRGB(
+        255,
+        255,
+        255
+    )
 
 Scan.TextSize = 14
 
-Scan.Font = Enum.Font.GothamBold
+Scan.Font =
+    Enum.Font.GothamBold
 
 Scan.ZIndex = 5001
 
 Scan.Parent = Main
 
-local ScanCorner = Instance.new("UICorner")
-ScanCorner.CornerRadius = UDim.new(0, 6)
+local ScanCorner =
+    Instance.new("UICorner")
+
+ScanCorner.CornerRadius =
+    UDim.new(0, 6)
+
 ScanCorner.Parent = Scan
 
 --========================================================
 -- CLEAR
 --========================================================
 
-local Clear = Instance.new("TextButton")
+local Clear =
+    Instance.new("TextButton")
 
-Clear.Size = UDim2.fromOffset(145, 40)
+Clear.Size =
+    UDim2.fromOffset(
+        145,
+        40
+    )
 
-Clear.Position = UDim2.fromOffset(170, 50)
+Clear.Position =
+    UDim2.fromOffset(
+        170,
+        50
+    )
 
 Clear.BackgroundColor3 =
-    Color3.fromRGB(65, 65, 65)
+    Color3.fromRGB(
+        65,
+        65,
+        65
+    )
 
 Clear.BorderSizePixel = 0
 
 Clear.Text = "CLEAR"
 
 Clear.TextColor3 =
-    Color3.fromRGB(255, 255, 255)
+    Color3.fromRGB(
+        255,
+        255,
+        255
+    )
 
 Clear.TextSize = 14
 
-Clear.Font = Enum.Font.GothamBold
+Clear.Font =
+    Enum.Font.GothamBold
 
 Clear.ZIndex = 5001
 
 Clear.Parent = Main
 
-local ClearCorner = Instance.new("UICorner")
-ClearCorner.CornerRadius = UDim.new(0, 6)
+local ClearCorner =
+    Instance.new("UICorner")
+
+ClearCorner.CornerRadius =
+    UDim.new(0, 6)
+
 ClearCorner.Parent = Clear
 
 --========================================================
 -- RESULT FOLDER
 --========================================================
 
-local Results = Instance.new("Folder")
+local Results =
+    Instance.new("Folder")
 
-Results.Name = "ScanResults"
+Results.Name =
+    "ScanResults"
 
 Results.Parent = Gui
 
@@ -201,21 +303,25 @@ Results.Parent = Gui
 local Targets = {}
 
 --========================================================
--- CLEAR
+-- CLEAR RESULTS
 --========================================================
 
 local function ClearResults()
 
     table.clear(Targets)
 
-    for _, v in ipairs(Results:GetChildren()) do
+    for _, v in ipairs(
+        Results:GetChildren()
+    ) do
+
         v:Destroy()
+
     end
 
 end
 
 --========================================================
--- CHECK VISIBLE
+-- CHECK SCREEN VISIBILITY
 --========================================================
 
 local function IsVisibleOnScreen(obj)
@@ -232,24 +338,36 @@ local function IsVisibleOnScreen(obj)
         or obj.AbsoluteSize.Y <= 1 then
 
         return false
+
     end
 
-    local camera = workspace.CurrentCamera
+    local camera =
+        workspace.CurrentCamera
 
     if not camera then
         return false
     end
 
-    local viewport = camera.ViewportSize
+    local viewport =
+        camera.ViewportSize
 
-    local pos = obj.AbsolutePosition
-    local size = obj.AbsoluteSize
+    local pos =
+        obj.AbsolutePosition
 
-    local left = pos.X
-    local top = pos.Y
+    local size =
+        obj.AbsoluteSize
 
-    local right = pos.X + size.X
-    local bottom = pos.Y + size.Y
+    local left =
+        pos.X
+
+    local top =
+        pos.Y
+
+    local right =
+        pos.X + size.X
+
+    local bottom =
+        pos.Y + size.Y
 
     if right <= 0 then
         return false
@@ -277,7 +395,8 @@ end
 
 local function ParentsVisible(obj)
 
-    local current = obj.Parent
+    local current =
+        obj.Parent
 
     while current do
 
@@ -288,6 +407,7 @@ local function ParentsVisible(obj)
             end
 
             break
+
         end
 
         if current:IsA("GuiObject") then
@@ -298,7 +418,8 @@ local function ParentsVisible(obj)
 
         end
 
-        current = current.Parent
+        current =
+            current.Parent
 
     end
 
@@ -313,7 +434,9 @@ end
 local function GetText(obj)
 
     if obj:IsA("TextButton") then
+
         return obj.Text or ""
+
     end
 
     return ""
@@ -326,21 +449,24 @@ end
 
 local function GetPath(obj)
 
-    local path = obj:GetFullName()
+    local path =
+        obj:GetFullName()
 
-    local index = string.find(
-        path,
-        "PlayerGui.",
-        1,
-        true
-    )
+    local index =
+        string.find(
+            path,
+            "PlayerGui.",
+            1,
+            true
+        )
 
     if index then
 
-        path = string.sub(
-            path,
-            index + 10
-        )
+        path =
+            string.sub(
+                path,
+                index + 10
+            )
 
     end
 
@@ -349,7 +475,300 @@ local function GetPath(obj)
 end
 
 --========================================================
--- CREATE BUTTON CLICK
+-- RESET CLICK BUTTON
+--========================================================
+
+local function ResetClickButton(
+    Click
+)
+
+    if not Click
+        or not Click.Parent then
+
+        return
+
+    end
+
+    Click.Text = "CLICK"
+
+    Click.BackgroundColor3 =
+        Color3.fromRGB(
+            35,
+            150,
+            70
+        )
+
+end
+
+--========================================================
+-- DIRECT CLICK
+--========================================================
+
+local function TryClickTarget(
+    target,
+    Click
+)
+
+    if not target then
+
+        return false
+
+    end
+
+    if not target.Parent then
+
+        return false
+
+    end
+
+    if not target:IsA("GuiButton") then
+
+        return false
+
+    end
+
+    --====================================================
+    -- CHECK BUTTON
+    --====================================================
+
+    if not target.Visible then
+
+        Click.Text = "HIDDEN"
+
+        return false
+
+    end
+
+    if target.Active == false then
+
+        Click.Text = "INACTIVE"
+
+        return false
+
+    end
+
+    --====================================================
+    -- METHOD 1
+    -- Activate()
+    --====================================================
+
+    local activateOK,
+        activateError =
+        pcall(function()
+
+            target:Activate()
+
+        end)
+
+    if activateOK then
+
+        Click.Text = "ACTIVATE"
+
+        Click.BackgroundColor3 =
+            Color3.fromRGB(
+                35,
+                180,
+                80
+            )
+
+        print(
+            "[BUTTON ACTIVATE]",
+            target:GetFullName()
+        )
+
+        task.delay(
+            1.2,
+            function()
+
+                ResetClickButton(
+                    Click
+                )
+
+            end
+        )
+
+        return true
+
+    end
+
+    warn(
+        "[Activate ERROR]",
+        activateError
+    )
+
+    --====================================================
+    -- METHOD 2
+    -- firesignal(MouseButton1Click)
+    --====================================================
+
+    if typeof(firesignal) == "function" then
+
+        local signalOK,
+            signalError =
+            pcall(function()
+
+                firesignal(
+                    target.MouseButton1Click
+                )
+
+            end)
+
+        if signalOK then
+
+            Click.Text = "FIRED"
+
+            Click.BackgroundColor3 =
+                Color3.fromRGB(
+                    35,
+                    180,
+                    80
+                )
+
+            print(
+                "[BUTTON FIRED]",
+                target:GetFullName()
+            )
+
+            task.delay(
+                1.2,
+                function()
+
+                    ResetClickButton(
+                        Click
+                    )
+
+                end
+            )
+
+            return true
+
+        end
+
+        warn(
+            "[MouseButton1Click ERROR]",
+            signalError
+        )
+
+        --================================================
+        -- METHOD 3
+        -- firesignal(Activated)
+        --================================================
+
+        local activatedOK,
+            activatedError =
+            pcall(function()
+
+                firesignal(
+                    target.Activated
+                )
+
+            end)
+
+        if activatedOK then
+
+            Click.Text = "ACTIVATED"
+
+            Click.BackgroundColor3 =
+                Color3.fromRGB(
+                    35,
+                    180,
+                    80
+                )
+
+            print(
+                "[BUTTON ACTIVATED]",
+                target:GetFullName()
+            )
+
+            task.delay(
+                1.2,
+                function()
+
+                    ResetClickButton(
+                        Click
+                    )
+
+                end
+            )
+
+            return true
+
+        end
+
+        warn(
+            "[Activated ERROR]",
+            activatedError
+        )
+
+    end
+
+    --====================================================
+    -- FAILED
+    --====================================================
+
+    Click.Text = "ERROR"
+
+    Click.BackgroundColor3 =
+        Color3.fromRGB(
+            180,
+            50,
+            50
+        )
+
+    warn(
+        "================================"
+    )
+
+    warn(
+        "[BUTTON CLICK FAILED]"
+    )
+
+    warn(
+        "Name:",
+        target.Name
+    )
+
+    warn(
+        "Class:",
+        target.ClassName
+    )
+
+    warn(
+        "Active:",
+        target.Active
+    )
+
+    warn(
+        "Visible:",
+        target.Visible
+    )
+
+    warn(
+        "Path:",
+        target:GetFullName()
+    )
+
+    warn(
+        "================================"
+    )
+
+    task.delay(
+        2,
+        function()
+
+            ResetClickButton(
+                Click
+            )
+
+        end
+    )
+
+    return false
+
+end
+
+--========================================================
+-- CREATE CLICK BUTTON
 --========================================================
 
 local function CreateClickButton(
@@ -357,20 +776,22 @@ local function CreateClickButton(
     parent
 )
 
-    local Click = Instance.new("TextButton")
+    local Click =
+        Instance.new("TextButton")
 
-    Click.Name = "CLICK"
+    Click.Name =
+        "CLICK"
 
     Click.Size =
         UDim2.fromOffset(
-            75,
+            80,
             25
         )
 
     Click.Position =
         UDim2.new(
             1,
-            -80,
+            -85,
             1,
             -30
         )
@@ -384,7 +805,8 @@ local function CreateClickButton(
 
     Click.BorderSizePixel = 0
 
-    Click.Text = "CLICK"
+    Click.Text =
+        "CLICK"
 
     Click.TextColor3 =
         Color3.fromRGB(
@@ -411,100 +833,16 @@ local function CreateClickButton(
     Corner.Parent = Click
 
     --====================================================
-    -- CLICK TARGET
+    -- CLICK EVENT
     --====================================================
 
     Click.MouseButton1Click:Connect(
         function()
 
-            -- Kiểm tra object còn tồn tại
-            if not target
-                or not target.Parent then
-
-                Click.Text = "NOT FOUND"
-
-                Click.BackgroundColor3 =
-                    Color3.fromRGB(
-                        180,
-                        50,
-                        50
-                    )
-
-                return
-            end
-
-            -- Kiểm tra trạng thái
-            if not target.Visible then
-
-                Click.Text = "HIDDEN"
-
-                return
-            end
-
-            --================================================
-            -- DIRECT ACTIVATE
-            --================================================
-
-            local success, err =
-                pcall(function()
-
-                    target:Activate()
-
-                end)
-
-            if success then
-
-                Click.Text = "DONE"
-
-                Click.BackgroundColor3 =
-                    Color3.fromRGB(
-                        35,
-                        180,
-                        80
-                    )
-
-                print(
-                    "[CLICKED]",
-                    target:GetFullName()
-                )
-
-                task.delay(
-                    1,
-                    function()
-
-                        if Click.Parent then
-
-                            Click.Text = "CLICK"
-
-                            Click.BackgroundColor3 =
-                                Color3.fromRGB(
-                                    35,
-                                    150,
-                                    70
-                                )
-
-                        end
-
-                    end
-                )
-
-            else
-
-                Click.Text = "ERROR"
-
-                Click.BackgroundColor3 =
-                    Color3.fromRGB(
-                        180,
-                        50,
-                        50
-                    )
-
-                warn(
-                    "[CLICK ERROR]",
-                    err
-                )
-
-            end
+            TryClickTarget(
+                target,
+                Click
+            )
 
         end
     )
@@ -529,7 +867,7 @@ local function CreateMarker(
         target.AbsoluteSize
 
     --====================================================
-    -- TARGET FRAME
+    -- MARKER
     --====================================================
 
     local Marker =
@@ -557,8 +895,14 @@ local function CreateMarker(
 
     Marker.Size =
         UDim2.fromOffset(
-            math.max(size.X, 3),
-            math.max(size.Y, 3)
+            math.max(
+                size.X,
+                3
+            ),
+            math.max(
+                size.Y,
+                3
+            )
         )
 
     Marker.ZIndex = 6000
@@ -572,7 +916,8 @@ local function CreateMarker(
     local Info =
         Instance.new("TextLabel")
 
-    Info.Name = "Info"
+    Info.Name =
+        "Info"
 
     Info.BackgroundColor3 =
         Color3.fromRGB(
@@ -614,12 +959,7 @@ local function CreateMarker(
 
     Info.ZIndex = 6001
 
-    --====================================================
-    -- INFO SIZE
-    --====================================================
-
     local infoWidth = 285
-
     local infoHeight = 115
 
     Info.Size =
@@ -652,7 +992,7 @@ local function CreateMarker(
     local infoY =
         -infoHeight - 4
 
-    -- Nếu phía trên không đủ chỗ
+    -- Phía trên không đủ chỗ
     if pos.Y <
         infoHeight + 5 then
 
@@ -661,7 +1001,7 @@ local function CreateMarker(
 
     end
 
-    -- Nếu sát bên phải
+    -- Sát bên phải
     if pos.X +
         infoWidth >
         viewport.X then
@@ -671,14 +1011,14 @@ local function CreateMarker(
 
     end
 
-    -- Nếu sát bên trái
+    -- Sát bên trái
     if pos.X + infoX < 0 then
 
         infoX = 0
 
     end
 
-    -- Nếu phía dưới bị tràn
+    -- Phía dưới bị tràn
     if pos.Y +
         infoY +
         infoHeight >
@@ -699,9 +1039,6 @@ local function CreateMarker(
     -- INFO TEXT
     --====================================================
 
-    local text =
-        GetText(target)
-
     Info.Text =
         "#" ..
         index ..
@@ -713,20 +1050,25 @@ local function CreateMarker(
         target.ClassName ..
 
         "\nText: " ..
-        text ..
+        GetText(target) ..
 
         "\nSize: " ..
-        math.floor(size.X) ..
+        math.floor(
+            size.X
+        ) ..
         " x " ..
-        math.floor(size.Y) ..
+        math.floor(
+            size.Y
+        ) ..
 
         "\nPath: " ..
         GetPath(target)
 
-    Info.Parent = Marker
+    Info.Parent =
+        Marker
 
     --====================================================
-    -- CLICK BUTTON
+    -- CLICK
     --====================================================
 
     CreateClickButton(
@@ -764,11 +1106,10 @@ local function DoScan()
     end
 
     local found = {}
-
     local seen = {}
 
     --====================================================
-    -- ONLY SCAN SCREEN GUI
+    -- SCAN SCREEN GUI ONLY
     --====================================================
 
     for _, screen in ipairs(
@@ -796,10 +1137,6 @@ local function DoScan()
 
                 end
 
-                --================================================
-                -- ONLY BUTTONS
-                --================================================
-
                 local isButton =
                     obj:IsA("TextButton")
                     or
@@ -826,7 +1163,7 @@ local function DoScan()
     end
 
     --====================================================
-    -- SORT SCREEN POSITION
+    -- SORT BY SCREEN CENTER
     --====================================================
 
     local camera =
@@ -854,7 +1191,7 @@ local function DoScan()
                 local da =
                     (
                         ap - center
-                    ).Magnitude
+).Magnitude
 
                 local db =
                     (
@@ -874,7 +1211,8 @@ local function DoScan()
 
     for i, target in ipairs(found) do
 
-        Targets[i] = target
+        Targets[i] =
+            target
 
         CreateMarker(
             target,
@@ -896,7 +1234,7 @@ local function DoScan()
     )
 
     print(
-        "[SCREEN INSPECTOR]"
+        "[SCREEN BUTTON INSPECTOR]"
     )
 
     print(
@@ -907,7 +1245,8 @@ local function DoScan()
     for i, target in ipairs(found) do
 
         print(
-            "#" .. i,
+            "#" ..
+            i,
             target:GetFullName()
         )
 
@@ -934,7 +1273,7 @@ local function DoScan()
 end
 
 --========================================================
--- SCAN
+-- SCAN EVENT
 --========================================================
 
 Scan.MouseButton1Click:Connect(
@@ -946,7 +1285,7 @@ Scan.MouseButton1Click:Connect(
 )
 
 --========================================================
--- CLEAR
+-- CLEAR EVENT
 --========================================================
 
 Clear.MouseButton1Click:Connect(
@@ -961,7 +1300,7 @@ Clear.MouseButton1Click:Connect(
 )
 
 --========================================================
--- CLOSE
+-- CLOSE EVENT
 --========================================================
 
 Close.MouseButton1Click:Connect(
@@ -973,20 +1312,22 @@ Close.MouseButton1Click:Connect(
 )
 
 --========================================================
--- DRAG MOBILE / PC
+-- DRAG SYSTEM
 --========================================================
 
 local dragging = false
+local dragInput = nil
+local dragStart = nil
+local startPos = nil
 
-local dragInput
+local function UpdateDrag(input)
 
-local dragStart
+    if not dragStart
+        or not startPos then
 
-local startPos
+        return
 
-local function UpdateDrag(
-    input
-)
+    end
 
     local delta =
         input.Position -
@@ -1033,6 +1374,7 @@ Title.InputBegan:Connect(
                     then
 
                         dragging = false
+                        dragInput = nil
 
                     end
 
@@ -1065,9 +1407,12 @@ Title.InputChanged:Connect(
 UserInputService.InputChanged:Connect(
     function(input)
 
-        if input == dragInput
-            and dragging then
-UpdateDrag(input)
+        if
+            input == dragInput
+            and dragging
+        then
+
+            UpdateDrag(input)
 
         end
 
@@ -1087,22 +1432,17 @@ print(
 )
 
 print(
-    "SCAN -> chọn đúng Instance"
+    "SCAN -> tìm Button đang hiển thị"
 )
 
 print(
-    "CLICK -> target:Activate()"
+    "CLICK -> Activate / firesignal"
 )
 
 print(
-    "Không dùng X/Y để chọn Button"
+    "Không dùng X/Y để xác định Button"
 )
 
 print(
     "======================================"
 )
-
-
-
-
-         
