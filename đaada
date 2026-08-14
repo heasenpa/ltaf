@@ -1,1 +1,1108 @@
-fdfsdfsfsdfs
+--//========================================================
+--// SCREEN BUTTON INSPECTOR + DIRECT CLICK
+--// Không dùng tọa độ để chọn Button
+--//========================================================
+
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+
+local LP = Players.LocalPlayer
+
+--========================================================
+-- CONFIG
+--========================================================
+
+local MAX_RESULTS = 80
+
+--========================================================
+-- REMOVE OLD GUI
+--========================================================
+
+pcall(function()
+    local old = CoreGui:FindFirstChild("ScreenButtonInspector")
+
+    if old then
+        old:Destroy()
+    end
+end)
+
+--========================================================
+-- MAIN GUI
+--========================================================
+
+local Gui = Instance.new("ScreenGui")
+
+Gui.Name = "ScreenButtonInspector"
+Gui.ResetOnSpawn = false
+Gui.IgnoreGuiInset = true
+Gui.DisplayOrder = 999999
+Gui.Parent = CoreGui
+
+--========================================================
+-- MAIN
+--========================================================
+
+local Main = Instance.new("Frame")
+
+Main.Name = "Main"
+
+Main.Size = UDim2.fromOffset(330, 105)
+
+Main.Position = UDim2.fromOffset(15, 35)
+
+Main.BackgroundColor3 =
+    Color3.fromRGB(20, 20, 20)
+
+Main.BackgroundTransparency = 0.05
+
+Main.BorderSizePixel = 0
+
+Main.ZIndex = 5000
+
+Main.Parent = Gui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 8)
+MainCorner.Parent = Main
+
+--========================================================
+-- TITLE
+--========================================================
+
+local Title = Instance.new("TextLabel")
+
+Title.Size = UDim2.new(1, -50, 0, 35)
+
+Title.Position = UDim2.fromOffset(10, 0)
+
+Title.BackgroundTransparency = 1
+
+Title.Text = "SCREEN BUTTON INSPECTOR"
+
+Title.TextColor3 =
+    Color3.fromRGB(255, 255, 255)
+
+Title.TextSize = 14
+
+Title.Font = Enum.Font.GothamBold
+
+Title.TextXAlignment =
+    Enum.TextXAlignment.Left
+
+Title.ZIndex = 5001
+
+Title.Parent = Main
+
+--========================================================
+-- CLOSE
+--========================================================
+
+local Close = Instance.new("TextButton")
+
+Close.Size = UDim2.fromOffset(35, 35)
+
+Close.Position =
+    UDim2.new(1, -40, 0, 0)
+
+Close.BackgroundTransparency = 1
+
+Close.Text = "X"
+
+Close.TextColor3 =
+    Color3.fromRGB(255, 70, 70)
+
+Close.TextSize = 18
+
+Close.Font = Enum.Font.GothamBold
+
+Close.ZIndex = 5002
+
+Close.Parent = Main
+
+--========================================================
+-- SCAN
+--========================================================
+
+local Scan = Instance.new("TextButton")
+
+Scan.Size = UDim2.fromOffset(145, 40)
+
+Scan.Position = UDim2.fromOffset(10, 50)
+
+Scan.BackgroundColor3 =
+    Color3.fromRGB(35, 120, 200)
+
+Scan.BorderSizePixel = 0
+
+Scan.Text = "SCAN"
+
+Scan.TextColor3 =
+    Color3.fromRGB(255, 255, 255)
+
+Scan.TextSize = 14
+
+Scan.Font = Enum.Font.GothamBold
+
+Scan.ZIndex = 5001
+
+Scan.Parent = Main
+
+local ScanCorner = Instance.new("UICorner")
+ScanCorner.CornerRadius = UDim.new(0, 6)
+ScanCorner.Parent = Scan
+
+--========================================================
+-- CLEAR
+--========================================================
+
+local Clear = Instance.new("TextButton")
+
+Clear.Size = UDim2.fromOffset(145, 40)
+
+Clear.Position = UDim2.fromOffset(170, 50)
+
+Clear.BackgroundColor3 =
+    Color3.fromRGB(65, 65, 65)
+
+Clear.BorderSizePixel = 0
+
+Clear.Text = "CLEAR"
+
+Clear.TextColor3 =
+    Color3.fromRGB(255, 255, 255)
+
+Clear.TextSize = 14
+
+Clear.Font = Enum.Font.GothamBold
+
+Clear.ZIndex = 5001
+
+Clear.Parent = Main
+
+local ClearCorner = Instance.new("UICorner")
+ClearCorner.CornerRadius = UDim.new(0, 6)
+ClearCorner.Parent = Clear
+
+--========================================================
+-- RESULT FOLDER
+--========================================================
+
+local Results = Instance.new("Folder")
+
+Results.Name = "ScanResults"
+
+Results.Parent = Gui
+
+--========================================================
+-- STORED TARGETS
+--========================================================
+
+local Targets = {}
+
+--========================================================
+-- CLEAR
+--========================================================
+
+local function ClearResults()
+
+    table.clear(Targets)
+
+    for _, v in ipairs(Results:GetChildren()) do
+        v:Destroy()
+    end
+
+end
+
+--========================================================
+-- CHECK VISIBLE
+--========================================================
+
+local function IsVisibleOnScreen(obj)
+
+    if not obj:IsA("GuiObject") then
+        return false
+    end
+
+    if not obj.Visible then
+        return false
+    end
+
+    if obj.AbsoluteSize.X <= 1
+        or obj.AbsoluteSize.Y <= 1 then
+
+        return false
+    end
+
+    local camera = workspace.CurrentCamera
+
+    if not camera then
+        return false
+    end
+
+    local viewport = camera.ViewportSize
+
+    local pos = obj.AbsolutePosition
+    local size = obj.AbsoluteSize
+
+    local left = pos.X
+    local top = pos.Y
+
+    local right = pos.X + size.X
+    local bottom = pos.Y + size.Y
+
+    if right <= 0 then
+        return false
+    end
+
+    if bottom <= 0 then
+        return false
+    end
+
+    if left >= viewport.X then
+        return false
+    end
+
+    if top >= viewport.Y then
+        return false
+    end
+
+    return true
+
+end
+
+--========================================================
+-- CHECK PARENTS
+--========================================================
+
+local function ParentsVisible(obj)
+
+    local current = obj.Parent
+
+    while current do
+
+        if current:IsA("ScreenGui") then
+
+            if not current.Enabled then
+                return false
+            end
+
+            break
+        end
+
+        if current:IsA("GuiObject") then
+
+            if not current.Visible then
+                return false
+            end
+
+        end
+
+        current = current.Parent
+
+    end
+
+    return true
+
+end
+
+--========================================================
+-- GET TEXT
+--========================================================
+
+local function GetText(obj)
+
+    if obj:IsA("TextButton") then
+        return obj.Text or ""
+    end
+
+    return ""
+
+end
+
+--========================================================
+-- GET PATH
+--========================================================
+
+local function GetPath(obj)
+
+    local path = obj:GetFullName()
+
+    local index = string.find(
+        path,
+        "PlayerGui.",
+        1,
+        true
+    )
+
+    if index then
+
+        path = string.sub(
+            path,
+            index + 10
+        )
+
+    end
+
+    return path
+
+end
+
+--========================================================
+-- CREATE BUTTON CLICK
+--========================================================
+
+local function CreateClickButton(
+    target,
+    parent
+)
+
+    local Click = Instance.new("TextButton")
+
+    Click.Name = "CLICK"
+
+    Click.Size =
+        UDim2.fromOffset(
+            75,
+            25
+        )
+
+    Click.Position =
+        UDim2.new(
+            1,
+            -80,
+            1,
+            -30
+        )
+
+    Click.BackgroundColor3 =
+        Color3.fromRGB(
+            35,
+            150,
+            70
+        )
+
+    Click.BorderSizePixel = 0
+
+    Click.Text = "CLICK"
+
+    Click.TextColor3 =
+        Color3.fromRGB(
+            255,
+            255,
+            255
+        )
+
+    Click.TextSize = 11
+
+    Click.Font =
+        Enum.Font.GothamBold
+
+    Click.ZIndex = 6005
+
+    Click.Parent = parent
+
+    local Corner =
+        Instance.new("UICorner")
+
+    Corner.CornerRadius =
+        UDim.new(0, 5)
+
+    Corner.Parent = Click
+
+    --====================================================
+    -- CLICK TARGET
+    --====================================================
+
+    Click.MouseButton1Click:Connect(
+        function()
+
+            -- Kiểm tra object còn tồn tại
+            if not target
+                or not target.Parent then
+
+                Click.Text = "NOT FOUND"
+
+                Click.BackgroundColor3 =
+                    Color3.fromRGB(
+                        180,
+                        50,
+                        50
+                    )
+
+                return
+            end
+
+            -- Kiểm tra trạng thái
+            if not target.Visible then
+
+                Click.Text = "HIDDEN"
+
+                return
+            end
+
+            --================================================
+            -- DIRECT ACTIVATE
+            --================================================
+
+            local success, err =
+                pcall(function()
+
+                    target:Activate()
+
+                end)
+
+            if success then
+
+                Click.Text = "DONE"
+
+                Click.BackgroundColor3 =
+                    Color3.fromRGB(
+                        35,
+                        180,
+                        80
+                    )
+
+                print(
+                    "[CLICKED]",
+                    target:GetFullName()
+                )
+
+                task.delay(
+                    1,
+                    function()
+
+                        if Click.Parent then
+
+                            Click.Text = "CLICK"
+
+                            Click.BackgroundColor3 =
+                                Color3.fromRGB(
+                                    35,
+                                    150,
+                                    70
+                                )
+
+                        end
+
+                    end
+                )
+
+            else
+
+                Click.Text = "ERROR"
+
+                Click.BackgroundColor3 =
+                    Color3.fromRGB(
+                        180,
+                        50,
+                        50
+                    )
+
+                warn(
+                    "[CLICK ERROR]",
+                    err
+                )
+
+            end
+
+        end
+    )
+
+    return Click
+
+end
+
+--========================================================
+-- CREATE MARKER
+--========================================================
+
+local function CreateMarker(
+    target,
+    index
+)
+
+    local pos =
+        target.AbsolutePosition
+
+    local size =
+        target.AbsoluteSize
+
+    --====================================================
+    -- TARGET FRAME
+    --====================================================
+
+    local Marker =
+        Instance.new("Frame")
+
+    Marker.Name =
+        "Target_" .. index
+
+    Marker.BackgroundTransparency = 1
+
+    Marker.BorderSizePixel = 2
+
+    Marker.BorderColor3 =
+        Color3.fromRGB(
+            255,
+            170,
+            0
+        )
+
+    Marker.Position =
+        UDim2.fromOffset(
+            pos.X,
+            pos.Y
+        )
+
+    Marker.Size =
+        UDim2.fromOffset(
+            math.max(size.X, 3),
+            math.max(size.Y, 3)
+        )
+
+    Marker.ZIndex = 6000
+
+    Marker.Parent = Results
+
+    --====================================================
+    -- INFO
+    --====================================================
+
+    local Info =
+        Instance.new("TextLabel")
+
+    Info.Name = "Info"
+
+    Info.BackgroundColor3 =
+        Color3.fromRGB(
+            0,
+            0,
+            0
+        )
+
+    Info.BackgroundTransparency = 0.08
+
+    Info.BorderSizePixel = 1
+
+    Info.BorderColor3 =
+        Color3.fromRGB(
+            255,
+            170,
+            0
+        )
+
+    Info.TextColor3 =
+        Color3.fromRGB(
+            255,
+            255,
+            255
+        )
+
+    Info.TextSize = 9
+
+    Info.Font =
+        Enum.Font.Code
+
+    Info.TextWrapped = true
+
+    Info.TextXAlignment =
+        Enum.TextXAlignment.Left
+
+    Info.TextYAlignment =
+        Enum.TextYAlignment.Top
+
+    Info.ZIndex = 6001
+
+    --====================================================
+    -- INFO SIZE
+    --====================================================
+
+    local infoWidth = 285
+
+    local infoHeight = 115
+
+    Info.Size =
+        UDim2.fromOffset(
+            infoWidth,
+            infoHeight
+        )
+
+    --====================================================
+    -- VIEWPORT
+    --====================================================
+
+    local camera =
+        workspace.CurrentCamera
+
+    local viewport =
+        camera
+        and camera.ViewportSize
+        or Vector2.new(
+            1920,
+            1080
+        )
+
+    --====================================================
+    -- INFO POSITION
+    --====================================================
+
+    local infoX = 0
+
+    local infoY =
+        -infoHeight - 4
+
+    -- Nếu phía trên không đủ chỗ
+    if pos.Y <
+        infoHeight + 5 then
+
+        infoY =
+            size.Y + 4
+
+    end
+
+    -- Nếu sát bên phải
+    if pos.X +
+        infoWidth >
+        viewport.X then
+
+        infoX =
+            -(infoWidth - size.X)
+
+    end
+
+    -- Nếu sát bên trái
+    if pos.X + infoX < 0 then
+
+        infoX = 0
+
+    end
+
+    -- Nếu phía dưới bị tràn
+    if pos.Y +
+        infoY +
+        infoHeight >
+        viewport.Y then
+
+        infoY =
+            -infoHeight - 4
+
+    end
+
+    Info.Position =
+        UDim2.fromOffset(
+            infoX,
+            infoY
+        )
+
+    --====================================================
+    -- INFO TEXT
+    --====================================================
+
+    local text =
+        GetText(target)
+
+    Info.Text =
+        "#" ..
+        index ..
+
+        "\nName: " ..
+        target.Name ..
+
+        "\nClass: " ..
+        target.ClassName ..
+
+        "\nText: " ..
+        text ..
+
+        "\nSize: " ..
+        math.floor(size.X) ..
+        " x " ..
+        math.floor(size.Y) ..
+
+        "\nPath: " ..
+        GetPath(target)
+
+    Info.Parent = Marker
+
+    --====================================================
+    -- CLICK BUTTON
+    --====================================================
+
+    CreateClickButton(
+        target,
+        Info
+    )
+
+    return Marker
+
+end
+
+--========================================================
+-- SCAN
+--========================================================
+
+local function DoScan()
+
+    ClearResults()
+
+    Scan.Text =
+        "SCANNING..."
+
+    local PlayerGui =
+        LP:FindFirstChild(
+            "PlayerGui"
+        )
+
+    if not PlayerGui then
+
+        Scan.Text =
+            "NO PLAYERGUI"
+
+        return
+
+    end
+
+    local found = {}
+
+    local seen = {}
+
+    --====================================================
+    -- ONLY SCAN SCREEN GUI
+    --====================================================
+
+    for _, screen in ipairs(
+        PlayerGui:GetChildren()
+    ) do
+
+        if #found >=
+            MAX_RESULTS then
+
+            break
+
+        end
+
+        if screen:IsA("ScreenGui")
+            and screen.Enabled then
+
+            for _, obj in ipairs(
+                screen:GetDescendants()
+            ) do
+
+                if #found >=
+                    MAX_RESULTS then
+
+                    break
+
+                end
+
+                --================================================
+                -- ONLY BUTTONS
+                --================================================
+
+                local isButton =
+                    obj:IsA("TextButton")
+                    or
+                    obj:IsA("ImageButton")
+
+                if isButton
+                    and not seen[obj]
+                    and ParentsVisible(obj)
+                    and IsVisibleOnScreen(obj) then
+
+                    seen[obj] = true
+
+                    table.insert(
+                        found,
+                        obj
+                    )
+
+                end
+
+            end
+
+        end
+
+    end
+
+    --====================================================
+    -- SORT SCREEN POSITION
+    --====================================================
+
+    local camera =
+        workspace.CurrentCamera
+
+    if camera then
+
+        local center =
+            camera.ViewportSize / 2
+
+        table.sort(
+            found,
+            function(a, b)
+
+                local ap =
+                    a.AbsolutePosition
+                    +
+                    a.AbsoluteSize / 2
+
+                local bp =
+                    b.AbsolutePosition
+                    +
+                    b.AbsoluteSize / 2
+
+                local da =
+                    (
+                        ap - center
+                    ).Magnitude
+
+                local db =
+                    (
+                        bp - center
+                    ).Magnitude
+
+                return da < db
+
+            end
+        )
+
+    end
+
+    --====================================================
+    -- CREATE RESULTS
+    --====================================================
+
+    for i, target in ipairs(found) do
+
+        Targets[i] = target
+
+        CreateMarker(
+            target,
+            i
+        )
+
+    end
+
+    --====================================================
+    -- STATUS
+    --====================================================
+
+    Scan.Text =
+        "FOUND: " ..
+        #found
+
+    print(
+        "=============================="
+    )
+
+    print(
+        "[SCREEN INSPECTOR]"
+    )
+
+    print(
+        "Found:",
+        #found
+    )
+
+    for i, target in ipairs(found) do
+
+        print(
+            "#" .. i,
+            target:GetFullName()
+        )
+
+    end
+
+    print(
+        "=============================="
+    )
+
+    task.delay(
+        2,
+        function()
+
+            if Scan.Parent then
+
+                Scan.Text =
+                    "SCAN"
+
+            end
+
+        end
+    )
+
+end
+
+--========================================================
+-- SCAN
+--========================================================
+
+Scan.MouseButton1Click:Connect(
+    function()
+
+        DoScan()
+
+    end
+)
+
+--========================================================
+-- CLEAR
+--========================================================
+
+Clear.MouseButton1Click:Connect(
+    function()
+
+        ClearResults()
+
+        Scan.Text =
+            "SCAN"
+
+    end
+)
+
+--========================================================
+-- CLOSE
+--========================================================
+
+Close.MouseButton1Click:Connect(
+    function()
+
+        Gui:Destroy()
+
+    end
+)
+
+--========================================================
+-- DRAG MOBILE / PC
+--========================================================
+
+local dragging = false
+
+local dragInput
+
+local dragStart
+
+local startPos
+
+local function UpdateDrag(
+    input
+)
+
+    local delta =
+        input.Position -
+        dragStart
+
+    Main.Position =
+        UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset +
+                delta.X,
+
+            startPos.Y.Scale,
+            startPos.Y.Offset +
+                delta.Y
+        )
+
+end
+
+Title.InputBegan:Connect(
+    function(input)
+
+        if
+            input.UserInputType ==
+            Enum.UserInputType.MouseButton1
+            or
+            input.UserInputType ==
+            Enum.UserInputType.Touch
+        then
+
+            dragging = true
+
+            dragStart =
+                input.Position
+
+            startPos =
+                Main.Position
+
+            input.Changed:Connect(
+                function()
+
+                    if
+                        input.UserInputState ==
+                        Enum.UserInputState.End
+                    then
+
+                        dragging = false
+
+                    end
+
+                end
+            )
+
+        end
+
+    end
+)
+
+Title.InputChanged:Connect(
+    function(input)
+
+        if
+            input.UserInputType ==
+            Enum.UserInputType.MouseMovement
+            or
+            input.UserInputType ==
+            Enum.UserInputType.Touch
+        then
+
+            dragInput = input
+
+        end
+
+    end
+)
+
+UserInputService.InputChanged:Connect(
+    function(input)
+
+        if input == dragInput
+            and dragging then
+UpdateDrag(input)
+
+        end
+
+    end
+)
+
+--========================================================
+-- START
+--========================================================
+
+print(
+    "======================================"
+)
+
+print(
+    "SCREEN BUTTON INSPECTOR LOADED"
+)
+
+print(
+    "SCAN -> chọn đúng Instance"
+)
+
+print(
+    "CLICK -> target:Activate()"
+)
+
+print(
+    "Không dùng X/Y để chọn Button"
+)
+
+print(
+    "======================================"
+)
+
+
+
+
+         
